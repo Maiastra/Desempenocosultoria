@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Consultores — Lectores Competentes</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F4EE;
+  --ink: #1A1814;
+  --soft: #8C8478;
+  --divider: #DDD8CE;
+  --card: #FDFCF8;
+  --clem:    #2A5F47; --clem-l: #D5ECDF; --clem-m: #5EA882;
+  --marlon:  #B5621A; --marlon-l: #FAE8D4; --marlon-m: #E0935A;
+  --estiven: #8B3A3A; --estiven-l: #F3DADA; --estiven-m: #C97070;
+  --daisy:   #484CA0; --daisy-l: #E4E5F5;
+  --laura:   #2E7A87; --laura-l: #D2EEF2;
+  --bench: #6B6358;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.65;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:var(--ink);display:flex;align-items:stretch;padding:0 32px;gap:0;}
+.nav-brand{font-family:'Fraunces',serif;color:rgba(247,244,238,.55);font-size:12px;font-style:italic;display:flex;align-items:center;padding-right:28px;border-right:1px solid rgba(255,255,255,.08);margin-right:4px;white-space:nowrap;}
+.nav-btn{background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,244,238,.4);padding:15px 16px;transition:all .18s;white-space:nowrap;}
+.nav-btn:hover{color:rgba(247,244,238,.75);}
+.nav-btn.active{color:#F7F4EE;border-bottom-color:#F7F4EE;}
+
+/* ── PAGES ── */
+.page{display:none;} .page.active{display:block;}
+
+/* ── HEADER ── */
+.hdr{background:var(--ink);color:#F7F4EE;padding:54px 56px 42px;position:relative;overflow:hidden;}
+.hdr-ring{position:absolute;border-radius:50%;border:1px solid rgba(247,244,238,.06);}
+.hdr-lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,244,238,.4);margin-bottom:10px;}
+.hdr h1{font-family:'Fraunces',serif;font-size:42px;font-weight:300;line-height:1.12;max-width:640px;margin-bottom:6px;}
+.hdr-sub{color:rgba(247,244,238,.45);font-size:12.5px;margin-top:12px;}
+
+/* ── CONTAINER ── */
+.wrap{max-width:1080px;margin:0 auto;padding:44px 40px;}
+.sec-title{font-family:'Fraunces',serif;font-size:21px;font-weight:300;font-style:italic;margin-bottom:3px;}
+.sec-sub{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--soft);margin-bottom:26px;}
+
+/* ── 5-COL GRID ── */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:48px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:48px;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:20px 16px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;}
+.cc::before{background:var(--clem);}
+.cm::before{background:var(--marlon);}
+.ce::before{background:var(--estiven);}
+.cd::before{background:var(--daisy);}
+.cl::before{background:var(--laura);}
+
+.c-name{font-family:'Fraunces',serif;font-size:16px;font-weight:300;margin-bottom:2px;}
+.c-role{font-size:10px;color:var(--soft);letter-spacing:.04em;margin-bottom:14px;}
+.srow{display:flex;align-items:center;gap:5px;margin-bottom:5px;}
+.slbl{font-size:11px;color:var(--soft);flex:1;}
+.sval{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:30px;text-align:right;}
+.bw{flex:1.4;background:var(--divider);border-radius:2px;height:3px;}
+.bf{height:100%;border-radius:2px;}
+.bfc{background:var(--clem);} .bfm{background:var(--marlon);} .bfe{background:var(--estiven);}
+.bfd{background:var(--daisy);} .bfl{background:var(--laura);}
+
+.c-stats{margin-top:14px;padding-top:12px;border-top:1px solid var(--divider);display:flex;justify-content:space-between;}
+.stn{font-size:17px;font-weight:600;display:block;line-height:1;margin-bottom:2px;}
+.stl{font-size:10px;color:var(--soft);}
+
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 7px;border-radius:20px;margin-top:8px;font-weight:500;}
+.b-up{background:#D5ECDF;color:#1A5C38;} .b-dn{background:#F3DADA;color:#6B2020;} .b-fl{background:#E6E2D8;color:#4A4538;}
+
+/* ── RANK CHART ── */
+.rank-wrap{margin-bottom:48px;}
+.rank-row{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+.rlbl{min-width:160px;font-size:12.5px;font-weight:500;}
+.rbar-out{flex:1;background:var(--divider);height:24px;border-radius:3px;overflow:hidden;}
+.rbar-in{height:100%;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:600;color:white;border-radius:3px;}
+.rscore{min-width:36px;font-size:13px;font-weight:600;text-align:right;}
+.rn{min-width:55px;font-size:10.5px;color:var(--soft);text-align:right;}
+.bench-div{display:flex;align-items:center;gap:12px;margin:6px 0 14px;}
+.bench-div-line{flex:1;border-top:2px dashed var(--divider);}
+.bench-div-lbl{min-width:160px;font-size:10.5px;color:var(--soft);font-style:italic;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:48px;font-size:12.5px;}
+.tbl th{text-align:left;padding:10px 12px;font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid var(--ink);font-weight:500;}
+.tbl th:not(:first-child){text-align:center;}
+.tbl td{padding:12px;border-bottom:1px solid var(--divider);vertical-align:middle;}
+.tbl td:not(:first-child){text-align:center;}
+.tbl tr.bench td{color:var(--soft);font-style:italic;font-size:12px;}
+.tbl tr:hover td{background:rgba(0,0,0,.015);}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;font-weight:600;}
+.tg{background:#D5ECDF;color:#1A5C38;} .ta{background:#FAE8D4;color:#7A3800;} .tr{background:#F3DADA;color:#6B2020;} .tb{background:var(--daisy-l);color:var(--daisy);} .tt{background:var(--laura-l);color:var(--laura);}
+
+/* ── DIST ── */
+.dist-card{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:28px;margin-bottom:48px;}
+.dist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px;}
+.yr-lbl{font-size:10.5px;color:var(--soft);margin:10px 0 6px;}
+.dbo{background:var(--divider);height:13px;border-radius:2px;overflow:hidden;margin-bottom:4px;}
+.dbi{height:100%;border-radius:2px;display:flex;align-items:center;padding-left:6px;font-size:9.5px;font-weight:600;color:white;white-space:nowrap;}
+.dlbl{font-size:10px;color:var(--soft);margin-bottom:5px;}
+
+/* ── TIME CHART ── */
+.time-chart{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:28px;margin-bottom:48px;}
+.tbar-row{display:flex;align-items:center;gap:12px;margin-bottom:9px;}
+.tbar-out{flex:1;background:var(--divider);height:22px;border-radius:3px;overflow:hidden;}
+.tbar-in{height:100%;display:flex;align-items:center;padding-left:8px;font-size:11.5px;font-weight:600;color:white;border-radius:3px;}
+
+/* ── WORDS ── */
+.words-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
+.w-card{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:20px 16px;}
+.w-name{font-size:13px;font-weight:600;margin-bottom:14px;}
+.w-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:7px;}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;}
+.pill{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500;}
+.pc{background:var(--clem-l);color:var(--clem);} .pm{background:var(--marlon-l);color:#7A3800;}
+.pe{background:var(--estiven-l);color:var(--estiven);} .pn{background:#EAE6DE;color:#5A5048;}
+
+/* ── INSIGHTS ── */
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px;}
+.ins{border-radius:4px;padding:20px 16px;}
+.ic{background:var(--clem-l);border:1px solid #A5D5B8;}
+.im{background:var(--marlon-l);border:1px solid #E0B888;}
+.ie{background:var(--estiven-l);border:1px solid #DFAAAA;}
+.ins h4{font-size:12px;font-weight:600;margin-bottom:10px;}
+.ins ul{list-style:none;}
+.ins ul li{font-size:11.5px;padding:3px 0 3px 14px;position:relative;}
+.ins ul li::before{content:'—';position:absolute;left:0;color:var(--soft);}
+
+/* ─────────────────────────────────────────────────── */
+/*  INDIVIDUAL PAGES                                   */
+/* ─────────────────────────────────────────────────── */
+.ind-hdr{padding:48px 56px 36px;position:relative;overflow:hidden;}
+.ind-hdr-clem{background:var(--clem);}
+.ind-hdr-marlon{background:var(--marlon);}
+.ind-hdr-estiven{background:var(--estiven);}
+.ind-hdr::before{content:'';position:absolute;right:-60px;top:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.1);}
+.ind-hdr-lbl{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px;}
+.ind-hdr h1{font-family:'Fraunces',serif;font-size:38px;font-weight:300;color:white;line-height:1.12;margin-bottom:4px;}
+.ind-hdr-info{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap;}
+.ind-info-item{font-size:11.5px;color:rgba(255,255,255,.65);}
+.ind-info-item strong{color:white;display:block;font-size:12.5px;margin-bottom:1px;}
+
+/* TWO-COL layout */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:48px;}
+.full-col{margin-bottom:48px;}
+
+/* COMPETENCIAS RADAR */
+.comp-list{list-style:none;}
+.comp-item{margin-bottom:12px;}
+.comp-label{font-size:12px;margin-bottom:4px;display:flex;justify-content:space-between;}
+.comp-bar-out{background:var(--divider);height:10px;border-radius:3px;overflow:hidden;}
+.comp-bar-in{height:100%;border-radius:3px;transition:width .5s;}
+.s100{background:#2A5F47;} .s75{background:#5EA882;} .s50{background:#E0935A;} .s25{background:#C97070;}
+.comp-badge{font-size:10px;font-weight:600;padding:1px 6px;border-radius:2px;}
+.sb100{background:#D5ECDF;color:#1A5C38;} .sb75{background:#C8E8D6;color:#2A6A45;}
+.sb50{background:#FAE8D4;color:#7A3800;} .sb25{background:#F3DADA;color:#6B2020;}
+
+/* Score gauges - 3 col */
+.scores-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.score-gauge{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:18px 16px;text-align:center;}
+.sg-num{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;}
+.sg-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin-top:4px;}
+.sg-bar{height:4px;border-radius:2px;background:var(--divider);margin-top:10px;overflow:hidden;}
+.sg-fill{height:100%;border-radius:2px;}
+
+/* TEXT BLOCKS */
+.text-block{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:22px;}
+.text-block h3{font-family:'Fraunces',serif;font-size:16px;font-weight:300;font-style:italic;margin-bottom:12px;}
+.text-block p{font-size:12.5px;line-height:1.75;color:#2A2820;}
+
+/* PLAN ACCION */
+.plan-block{background:var(--card);border:1px solid var(--divider);border-radius:4px;padding:22px;margin-bottom:48px;}
+.plan-block h3{font-family:'Fraunces',serif;font-size:16px;font-weight:300;font-style:italic;margin-bottom:12px;}
+.plan-block pre{font-family:'Inter',sans-serif;font-size:12px;white-space:pre-wrap;line-height:1.75;color:#2A2820;}
+
+/* DIVIDER */
+.page-divider{border:none;border-top:1px solid var(--divider);margin:0 0 40px;}
+
+/* FOOTER */
+.foot{padding:20px 56px;border-top:1px solid var(--divider);font-size:11px;color:var(--soft);display:flex;justify-content:space-between;}
+
+/* SUMMARY BAR for individual */
+.sum-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--divider);margin-bottom:48px;border-radius:4px;overflow:hidden;}
+.sum-cell{background:var(--card);padding:18px 16px;text-align:center;}
+.sum-big{font-size:28px;font-weight:600;line-height:1;display:block;margin-bottom:2px;}
+.sum-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);}
+
+/* SOURCE TAG */
+.src-tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:3px;background:var(--divider);color:var(--soft);margin-bottom:16px;font-style:italic;}
+
+/* ── TOOLTIP SYSTEM ── */
+.tip-wrap{position:relative;display:inline-flex;align-items:center;vertical-align:middle;margin-left:6px;}
+.tip-btn{
+  width:17px;height:17px;border-radius:50%;
+  background:var(--divider);color:var(--soft);
+  border:1px solid #C8C2B8;
+  font-size:10px;font-weight:700;font-family:'Inter',sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:background .15s,color .15s;
+  line-height:1;padding:0;
+}
+.tip-btn:hover,.tip-btn.open{background:var(--ink);color:#F7F4EE;border-color:var(--ink);}
+.tip-panel{
+  display:none;position:absolute;z-index:500;
+  background:#1A1814;color:#F7F4EE;
+  border-radius:6px;padding:14px 16px;
+  font-size:12px;line-height:1.7;
+  width:300px;box-shadow:0 8px 32px rgba(0,0,0,.22);
+  pointer-events:none;
+}
+.tip-panel.open{display:block;pointer-events:auto;}
+/* positioning variants */
+.tip-wrap.down .tip-panel{top:calc(100% + 8px);left:50%;transform:translateX(-50%);}
+.tip-wrap.right .tip-panel{top:50%;left:calc(100% + 8px);transform:translateY(-50%);}
+.tip-wrap.left .tip-panel{top:50%;right:calc(100% + 8px);transform:translateY(-50%);}
+.tip-wrap.up .tip-panel{bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);}
+/* arrow */
+.tip-panel::before{content:'';position:absolute;border:6px solid transparent;}
+.tip-wrap.down .tip-panel::before{top:-12px;left:50%;transform:translateX(-50%);border-bottom-color:#1A1814;}
+.tip-wrap.right .tip-panel::before{left:-12px;top:50%;transform:translateY(-50%);border-right-color:#1A1814;}
+.tip-wrap.left .tip-panel::before{right:-12px;top:50%;transform:translateY(-50%);border-left-color:#1A1814;}
+.tip-wrap.up .tip-panel::before{bottom:-12px;left:50%;transform:translateX(-50%);border-top-color:#1A1814;}
+
+.tip-panel strong{color:#F7F4EE;display:block;margin-bottom:5px;font-size:12.5px;}
+.tip-panel em{color:rgba(247,244,238,.55);font-style:normal;}
+.tip-close{display:block;margin-top:10px;font-size:10.5px;color:rgba(247,244,238,.4);cursor:pointer;text-align:right;}
+.tip-close:hover{color:#F7F4EE;}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav-brand">Lectores Competentes</div>
+  <button class="nav-btn active" onclick="go('general')">Análisis general</button>
+  <button class="nav-btn" onclick="go('clem')">Clem López</button>
+  <button class="nav-btn" onclick="go('marlon')">Marlon Maquillón</button>
+  <button class="nav-btn" onclick="go('estiven')">Estiven Rojas</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  P1 · ANÁLISIS GENERAL                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="pg-general" class="page active">
+
+<div class="hdr">
+  <div class="hdr-ring" style="right:-80px;top:-80px;width:380px;height:380px;"></div>
+  <div class="hdr-ring" style="right:-20px;top:-20px;width:220px;height:220px;"></div>
+  <div class="hdr-lbl">Red de Colegios · Coordinación</div>
+  <h1>Análisis general<br><em>de consultores</em></h1>
+  <div class="hdr-sub">Cinco consultores · Registros 2025–2026 · Escala de calificación 1–4 · n = 7.896 evaluaciones</div>
+</div>
+
+<div class="wrap">
+
+  <!-- TARJETAS RESUMEN -->
+  <div class="sec-title">Resumen por consultor
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Cómo leer estas tarjetas?</strong>Cada tarjeta muestra los promedios de las tres preguntas que los colegios responden después de cada visita, en una escala de 1 a 4. La barra de color indica qué tan cerca está el puntaje del máximo posible (4.0). La tendencia al pie compara el promedio de 2026 con el de 2025.<em style="display:block;margin-top:6px">Tip: un puntaje por encima de 3.80 se considera muy bueno en el contexto del programa.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Promedio general 2026 · Tendencia vs 2025</div>
+  <div class="grid5">
+
+    <div class="card cc">
+      <div class="c-name">Clem López</div>
+      <div class="c-role">Consultor pedagógico</div>
+      <div class="srow"><span class="slbl">Afectivo</span><span class="sval" style="color:var(--clem)">3.87</span><div class="bw"><div class="bf bfc" style="width:96.8%"></div></div></div>
+      <div class="srow"><span class="slbl">Comprensión</span><span class="sval" style="color:var(--clem)">3.85</span><div class="bw"><div class="bf bfc" style="width:96.3%"></div></div></div>
+      <div class="srow"><span class="slbl">Utilidad</span><span class="sval" style="color:var(--clem)">3.86</span><div class="bw"><div class="bf bfc" style="width:96.5%"></div></div></div>
+      <div class="c-stats">
+        <div><span class="stn">522</span><span class="stl">eval 2026</span></div>
+        <div><span class="stn">993</span><span class="stl">eval 2025</span></div>
+        <div><span class="stn">30</span><span class="stl">ciudades</span></div>
+      </div>
+      <span class="badge b-fl">= Estable</span>
+    </div>
+
+    <div class="card cm">
+      <div class="c-name">Marlon Maquillón</div>
+      <div class="c-role">Consultor pedagógico</div>
+      <div class="srow"><span class="slbl">Afectivo</span><span class="sval" style="color:var(--marlon)">3.71</span><div class="bw"><div class="bf bfm" style="width:92.8%"></div></div></div>
+      <div class="srow"><span class="slbl">Comprensión</span><span class="sval" style="color:var(--marlon)">3.71</span><div class="bw"><div class="bf bfm" style="width:92.8%"></div></div></div>
+      <div class="srow"><span class="slbl">Utilidad</span><span class="sval" style="color:var(--marlon)">3.71</span><div class="bw"><div class="bf bfm" style="width:92.8%"></div></div></div>
+      <div class="c-stats">
+        <div><span class="stn">468</span><span class="stl">eval 2026</span></div>
+        <div><span class="stn">131</span><span class="stl">eval 2025</span></div>
+        <div><span class="stn">29</span><span class="stl">ciudades</span></div>
+      </div>
+      <span class="badge b-dn">↓ −0.18 vs 2025</span>
+    </div>
+
+    <div class="card ce">
+      <div class="c-name">Estiven Rojas</div>
+      <div class="c-role">Consultor pedagógico</div>
+      <div class="srow"><span class="slbl">Afectivo</span><span class="sval" style="color:var(--estiven)">3.73</span><div class="bw"><div class="bf bfe" style="width:93.3%"></div></div></div>
+      <div class="srow"><span class="slbl">Comprensión</span><span class="sval" style="color:var(--estiven)">3.69</span><div class="bw"><div class="bf bfe" style="width:92.3%"></div></div></div>
+      <div class="srow"><span class="slbl">Utilidad</span><span class="sval" style="color:var(--estiven)">3.74</span><div class="bw"><div class="bf bfe" style="width:93.5%"></div></div></div>
+      <div class="c-stats">
+        <div><span class="stn">262</span><span class="stl">eval 2026</span></div>
+        <div><span class="stn">561</span><span class="stl">eval 2025</span></div>
+        <div><span class="stn">25</span><span class="stl">ciudades</span></div>
+      </div>
+      <span class="badge b-dn">↓ −0.13 vs 2025</span>
+    </div>
+
+    <div class="card cd">
+      <div class="c-name">Daisy Badovinac</div>
+      <div class="c-role">Consultora pedagógica</div>
+      <div class="srow"><span class="slbl">Afectivo</span><span class="sval" style="color:var(--daisy)">3.87</span><div class="bw"><div class="bf bfd" style="width:96.8%"></div></div></div>
+      <div class="srow"><span class="slbl">Comprensión</span><span class="sval" style="color:var(--daisy)">3.87</span><div class="bw"><div class="bf bfd" style="width:96.8%"></div></div></div>
+      <div class="srow"><span class="slbl">Utilidad</span><span class="sval" style="color:var(--daisy)">3.87</span><div class="bw"><div class="bf bfd" style="width:96.8%"></div></div></div>
+      <div class="c-stats">
+        <div><span class="stn">654</span><span class="stl">eval 2026</span></div>
+        <div><span class="stn">1107</span><span class="stl">eval 2025</span></div>
+        <div><span class="stn">13</span><span class="stl">ciudades</span></div>
+      </div>
+      <span class="badge b-up">↑ +0.01 vs 2025</span>
+    </div>
+
+    <div class="card cl">
+      <div class="c-name">Laura Moreno</div>
+      <div class="c-role">Consultora pedagógica</div>
+      <div class="srow"><span class="slbl">Afectivo</span><span class="sval" style="color:var(--laura)">3.85</span><div class="bw"><div class="bf bfl" style="width:96.3%"></div></div></div>
+      <div class="srow"><span class="slbl">Comprensión</span><span class="sval" style="color:var(--laura)">3.86</span><div class="bw"><div class="bf bfl" style="width:96.5%"></div></div></div>
+      <div class="srow"><span class="slbl">Utilidad</span><span class="sval" style="color:var(--laura)">3.83</span><div class="bw"><div class="bf bfl" style="width:95.8%"></div></div></div>
+      <div class="c-stats">
+        <div><span class="stn">495</span><span class="stl">eval 2026</span></div>
+        <div><span class="stn">613</span><span class="stl">eval 2025</span></div>
+        <div><span class="stn">14</span><span class="stl">ciudades</span></div>
+      </div>
+      <span class="badge b-up">↑ +0.06 vs 2025</span>
+    </div>
+
+  </div>
+
+  <!-- RANKING -->
+  <div class="sec-title">Ranking por promedio general 2026
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Cómo leer el ranking?</strong>Las barras representan el promedio de las tres dimensiones (afectivo, comprensión y utilidad) combinadas. La línea punteada marca el benchmark del programa: el promedio de todos los consultores en 2026. Consultores sobre la línea superan la media del equipo; los que están bajo la línea tienen oportunidad de mejora respecto al grupo.<em style="display:block;margin-top:6px">El número entre paréntesis "n=" indica cuántas evaluaciones respaldan ese puntaje. Mayor n = mayor confiabilidad del dato.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Benchmark programa = 3.83 · Línea punteada</div>
+  <div class="rank-wrap">
+    <div class="rank-row">
+      <div class="rlbl" style="color:var(--daisy);font-weight:600">Daisy Badovinac</div>
+      <div class="rbar-out"><div class="rbar-in" style="width:96.8%;background:var(--daisy)">3.87</div></div>
+      <div class="rscore" style="color:var(--daisy)">3.87</div>
+      <div class="rn">n=654</div>
+    </div>
+    <div class="rank-row">
+      <div class="rlbl" style="color:var(--clem);font-weight:600">Clem López</div>
+      <div class="rbar-out"><div class="rbar-in" style="width:96.5%;background:var(--clem)">3.86</div></div>
+      <div class="rscore" style="color:var(--clem)">3.86</div>
+      <div class="rn">n=522</div>
+    </div>
+    <div class="rank-row">
+      <div class="rlbl" style="color:var(--laura);font-weight:600">Laura Moreno</div>
+      <div class="rbar-out"><div class="rbar-in" style="width:96.3%;background:var(--laura)">3.85</div></div>
+      <div class="rscore" style="color:var(--laura)">3.85</div>
+      <div class="rn">n=495</div>
+    </div>
+    <div class="bench-div">
+      <div class="bench-div-lbl">▶ Benchmark programa</div>
+      <div class="bench-div-line"><span style="float:right;font-size:10px;color:var(--soft);margin-top:-8px">3.83</span></div>
+      <div style="min-width:36px"></div><div style="min-width:55px"></div>
+    </div>
+    <div class="rank-row">
+      <div class="rlbl" style="color:var(--estiven);font-weight:600">Estiven Rojas</div>
+      <div class="rbar-out"><div class="rbar-in" style="width:93%;background:var(--estiven)">3.72</div></div>
+      <div class="rscore" style="color:var(--estiven)">3.72</div>
+      <div class="rn">n=262</div>
+    </div>
+    <div class="rank-row">
+      <div class="rlbl" style="color:var(--marlon);font-weight:600">Marlon Maquillón</div>
+      <div class="rbar-out"><div class="rbar-in" style="width:92.8%;background:var(--marlon)">3.71</div></div>
+      <div class="rscore" style="color:var(--marlon)">3.71</div>
+      <div class="rn">n=468</div>
+    </div>
+  </div>
+
+  <!-- TABLA COMPARATIVA -->
+  <div class="sec-title">Comparativo por dimensión · 2026</div>
+  <div class="sec-sub">Las tres preguntas de evaluación vs benchmark</div>
+  <table class="tbl">
+    <thead><tr>
+      <th>Consultor</th><th>Afectivo</th><th>Comprensión</th><th>Utilidad</th>
+      <th>Prom. general</th>
+      <th>% Puntaje 4
+        <span class="tip-wrap down" style="vertical-align:middle">
+          <button class="tip-btn" onclick="tip(this)">?</button>
+          <div class="tip-panel"><strong>¿Qué significa % Puntaje 4?</strong>Es el porcentaje de evaluaciones en que la persona obtuvo el puntaje máximo (4 de 4) en vínculo afectivo. Refleja qué tan frecuentemente los participantes perciben una conexión total con el consultor. Un valor alto (≥ 85%) indica consistencia de alto nivel.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </th>
+      <th>% Bajo (1–2)
+        <span class="tip-wrap down" style="vertical-align:middle">
+          <button class="tip-btn" onclick="tip(this)">?</button>
+          <div class="tip-panel"><strong>¿Qué significa % Bajo?</strong>Es el porcentaje de evaluaciones con puntaje 1 o 2 (sobre 4), consideradas como insatisfactorias. Este indicador es sensible: incluso un 5% puede representar decenas de participantes con una experiencia negativa. Idealmente debe estar por debajo del 2%.<em style="display:block;margin-top:6px">⚠ Un salto de 1.5% a 7% como el de 2026 es una señal de alerta concreta, no una variación normal.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </th>
+      <th>Evaluaciones</th><th>Tendencia</th>
+    </tr></thead>
+    <tbody>
+      <tr class="bench"><td>Benchmark</td><td>3.83</td><td>3.83</td><td>3.83</td><td>3.83</td><td>86%</td><td>—</td><td>2.339</td><td>—</td></tr>
+      <tr>
+        <td style="color:var(--daisy);font-weight:600">Daisy Badovinac</td>
+        <td><strong style="color:var(--daisy)">3.87 ★</strong></td><td><strong style="color:var(--daisy)">3.87 ★</strong></td><td><strong style="color:var(--daisy)">3.87 ★</strong></td>
+        <td><strong style="color:var(--daisy)">3.87</strong></td>
+        <td><span class="tag tb">89.1%</span></td><td>1.7%</td><td>654</td><td><span class="tag tb">↑ +0.01</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--clem);font-weight:600">Clem López</td>
+        <td style="color:var(--clem)">3.87</td><td style="color:var(--clem)">3.85</td><td style="color:var(--clem)">3.86</td>
+        <td style="color:var(--clem)">3.86</td>
+        <td><span class="tag tg">87.4%</span></td><td><span class="tag tg">0.4% ✓</span></td><td>522</td><td><span style="color:var(--soft);font-size:11px">= Estable</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--laura);font-weight:600">Laura Moreno</td>
+        <td style="color:var(--laura)">3.85</td><td style="color:var(--laura)">3.86</td><td style="color:var(--laura)">3.83</td>
+        <td style="color:var(--laura)">3.85</td>
+        <td><span class="tag tt">88.3%</span></td><td>2.2%</td><td>495</td><td><span class="tag tt">↑ +0.06 ★</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--estiven);font-weight:600">Estiven Rojas</td>
+        <td style="color:var(--estiven)">3.73</td><td style="color:var(--estiven)">3.69 ↓</td><td style="color:var(--estiven)">3.74</td>
+        <td style="color:var(--estiven)">3.72</td>
+        <td>79.4%</td><td><span class="tag ta">4.6% △</span></td><td>262</td><td><span class="tag ta">↓ −0.13</span></td>
+      </tr>
+      <tr>
+        <td style="color:var(--marlon);font-weight:600">Marlon Maquillón</td>
+        <td style="color:var(--marlon)">3.71</td><td style="color:var(--marlon)">3.71</td><td style="color:var(--marlon)">3.71</td>
+        <td style="color:var(--marlon)">3.71</td>
+        <td>80.3%</td><td><span class="tag tr">7.1% ⚠</span></td><td>468</td><td><span class="tag tr">↓ −0.18</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- DISTRIBUCIÓN -->
+  <div class="dist-card">
+    <div class="sec-title">Distribución de puntajes · Vínculo afectivo
+      <span class="tip-wrap down">
+        <button class="tip-btn" onclick="tip(this)">?</button>
+        <div class="tip-panel"><strong>¿Por qué mirar la distribución y no solo el promedio?</strong>Dos consultores pueden tener el mismo promedio (ej. 3.75) pero perfiles muy distintos: uno con 90% en puntaje 4 y ningún puntaje bajo, y otro con 70% en 4 y un 10% en 1–2. El primero es consistente; el segundo tiene una cola de experiencias negativas relevante. La distribución muestra esa diferencia que el promedio oculta.<em style="display:block;margin-top:6px">Se muestra el vínculo afectivo por ser la dimensión más sensible a la experiencia del participante.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+      </span>
+    </div>
+    <div class="sec-sub" style="margin-bottom:0">Clem · Marlon · Estiven — comparativo 2025 vs 2026</div>
+    <div class="dist-grid">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--clem);margin-bottom:8px">Clem López</div>
+        <div class="yr-lbl">2025 · n=993</div>
+        <div class="dbo"><div class="dbi" style="width:90%;background:var(--clem)">4 → 90%</div></div>
+        <div class="dbo"><div class="dbi" style="width:8.7%;background:var(--clem-m)">3</div></div>
+        <div class="dlbl">1–2 → 1.2%</div>
+        <div class="yr-lbl">2026 · n=522</div>
+        <div class="dbo"><div class="dbi" style="width:87.4%;background:var(--clem)">4 → 87%</div></div>
+        <div class="dbo"><div class="dbi" style="width:12.3%;background:var(--clem-m)">3 → 12%</div></div>
+        <div class="dlbl">1–2 → 0.4%</div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--marlon);margin-bottom:8px">Marlon Maquillón</div>
+        <div class="yr-lbl">2025 · n=131</div>
+        <div class="dbo"><div class="dbi" style="width:90.1%;background:var(--marlon)">4 → 90%</div></div>
+        <div class="dbo"><div class="dbi" style="width:8.4%;background:var(--marlon-m)">3</div></div>
+        <div class="dlbl">1–2 → 1.5%</div>
+        <div class="yr-lbl">2026 · n=468</div>
+        <div class="dbo"><div class="dbi" style="width:80.3%;background:var(--marlon)">4 → 80%</div></div>
+        <div class="dbo"><div class="dbi" style="width:12.6%;background:var(--marlon-m)">3 → 13%</div></div>
+        <div class="dbo"><div class="dbi" style="width:7.1%;background:#A04010">1–2 → 7%</div></div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--estiven);margin-bottom:8px">Estiven Rojas</div>
+        <div class="yr-lbl">2025 · n=561</div>
+        <div class="dbo"><div class="dbi" style="width:87.9%;background:var(--estiven)">4 → 88%</div></div>
+        <div class="dbo"><div class="dbi" style="width:10.9%;background:var(--estiven-m)">3 → 11%</div></div>
+        <div class="dlbl">1–2 → 1.2%</div>
+        <div class="yr-lbl">2026 · n=262</div>
+        <div class="dbo"><div class="dbi" style="width:79.4%;background:var(--estiven)">4 → 79%</div></div>
+        <div class="dbo"><div class="dbi" style="width:16%;background:var(--estiven-m)">3 → 16%</div></div>
+        <div class="dbo"><div class="dbi" style="width:4.6%;background:#6B1A1A">1–2 → 5%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PATRÓN TIEMPO -->
+  <div class="time-chart">
+    <div class="sec-title">Patrón común: manejo del tiempo
+      <span class="tip-wrap down">
+        <button class="tip-btn" onclick="tip(this)">?</button>
+        <div class="tip-panel"><strong>¿Cómo se calcularon estas menciones?</strong>Se contaron las veces que la palabra "tiempo" (o variantes como "manejo del tiempo", "más tiempo") apareció en el campo abierto de mejora de los formularios de asistencia, sumando 2025 y 2026.<em style="display:block;margin-top:6px">Que aparezca en los cinco consultores sugiere que puede ser también un factor estructural del programa (duración de sesiones, cantidad de contenido) y no solo una característica individual.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+      </span>
+    </div>
+    <div class="sec-sub" style="margin-bottom:16px">Menciones en campo de mejora · 2026 · Los cinco consultores</div>
+    <p style="font-size:12.5px;color:var(--soft);margin-bottom:18px">El tiempo es la señal de mejora que comparten <strong style="color:var(--ink)">los cinco consultores</strong> sin excepción. Esto abre la posibilidad de una intervención formativa grupal.</p>
+    <div class="tbar-row"><div class="rlbl" style="color:var(--daisy);font-weight:600">Daisy Badovinac</div><div class="tbar-out"><div class="tbar-in" style="width:80%;background:var(--daisy)">48 menciones</div></div></div>
+    <div class="tbar-row"><div class="rlbl" style="color:var(--estiven);font-weight:600">Estiven Rojas</div><div class="tbar-out"><div class="tbar-in" style="width:67%;background:var(--estiven)">40 menciones</div></div></div>
+    <div class="tbar-row"><div class="rlbl" style="color:var(--laura);font-weight:600">Laura Moreno</div><div class="tbar-out"><div class="tbar-in" style="width:62%;background:var(--laura)">37 menciones</div></div></div>
+    <div class="tbar-row"><div class="rlbl" style="color:var(--marlon);font-weight:600">Marlon Maquillón</div><div class="tbar-out"><div class="tbar-in" style="width:53%;background:var(--marlon)">32 menciones</div></div></div>
+    <div class="tbar-row"><div class="rlbl" style="color:var(--clem);font-weight:600">Clem López</div><div class="tbar-out"><div class="tbar-in" style="width:52%;background:var(--clem)">31 menciones</div></div></div>
+  </div>
+
+
+</div>
+<div class="foot"><span>Lectores Competentes · Red de Colegios · Coordinación</span><span>Registros 2025: n=5.557 · 2026: n=2.339</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  P2 · CLEM LÓPEZ                                  -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="pg-clem" class="page">
+
+<div class="ind-hdr ind-hdr-clem">
+  <div class="ind-hdr::before"></div>
+  <div class="ind-hdr-lbl">Perfil de consultor · Lectores Competentes</div>
+  <h1 class="ind-hdr" style="background:none;padding:0">Clem López</h1>
+  <div class="ind-hdr-info">
+    <div class="ind-info-item"><strong>Cargo</strong>Consultor pedagógico</div>
+    <div class="ind-info-item"><strong>Ciudad</strong>Bogotá</div>
+    <div class="ind-info-item"><strong>Formación</strong>Antropólogo con énfasis en salud</div>
+    <div class="ind-info-item"><strong>Evaluación interna</strong>6 may 2026 · Seguimiento</div>
+    <div class="ind-info-item"><strong>Evaluado por</strong>Sabrina Ramírez Melo</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- BARRA RESUMEN -->
+  <div class="sum-bar">
+    <div class="sum-cell">
+      <span class="sum-big" style="color:var(--clem)">3.86</span>
+      <span class="sum-lbl">Prom. colegios 2026
+        <span class="tip-wrap down" style="display:inline-flex">
+          <button class="tip-btn" onclick="tip(this)" style="width:14px;height:14px;font-size:9px">?</button>
+          <div class="tip-panel" style="width:260px"><strong>¿Qué es este promedio?</strong>Promedio de las tres dimensiones (afectivo, comprensión y utilidad) en 2026. El benchmark del programa es 3.83. Por encima = sobre la media del equipo.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </span>
+    </div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--clem)">522</span><span class="sum-lbl">Evaluaciones 2026</span></div>
+    <div class="sum-cell">
+      <span class="sum-big" style="color:var(--clem)">87%</span>
+      <span class="sum-lbl">Puntaje máximo
+        <span class="tip-wrap down" style="display:inline-flex">
+          <button class="tip-btn" onclick="tip(this)" style="width:14px;height:14px;font-size:9px">?</button>
+          <div class="tip-panel" style="width:260px"><strong>¿Qué es el puntaje máximo?</strong>Porcentaje de evaluaciones donde el participante respondió 4/4 (totalmente de acuerdo) en vínculo afectivo. Refleja consistencia de alto impacto. ≥ 85% es un indicador muy sólido.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </span>
+    </div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--clem)">30</span><span class="sum-lbl">Ciudades atendidas</span></div>
+  </div>
+
+  <!-- CALIFICACIONES COLEGIOS -->
+  <div class="src-tag">📊 Fuente: Formularios de asistencia Red de Colegios 2025–2026</div>
+  <div class="sec-title">Calificación de los colegios
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Qué miden estas tres preguntas?</strong><em>Vínculo afectivo:</em> ¿El consultor logró vincularlo emocionalmente con el tema? Mide conexión y motivación.<br><em>Comprensión:</em> ¿Comprendió el concepto o estrategia explicados? Mide claridad didáctica.<br><em>Utilidad:</em> ¿Encuentra útil lo aprendido para su vida cotidiana? Mide relevancia práctica.<br><em style="display:block;margin-top:6px">Escala: 1 = No / 2 = Poco / 3 = Bastante / 4 = Totalmente. Las tres preguntas las responden docentes y/o estudiantes al final de cada sesión.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Promedios por dimensión · Escala 1–4</div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.88</div>
+      <div class="sg-lbl">Vínculo afectivo 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97%;background:var(--clem)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.88</div>
+      <div class="sg-lbl">Comprensión 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97%;background:var(--clem)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.89</div>
+      <div class="sg-lbl">Utilidad 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97.3%;background:var(--clem)"></div></div>
+    </div>
+  </div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.87</div>
+      <div class="sg-lbl">Vínculo afectivo 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96.8%;background:var(--clem)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.85</div>
+      <div class="sg-lbl">Comprensión 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96.3%;background:var(--clem)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--clem)">3.86</div>
+      <div class="sg-lbl">Utilidad 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96.5%;background:var(--clem)"></div></div>
+    </div>
+  </div>
+
+  <!-- COMPETENCIAS -->
+  <div class="src-tag">📋 Fuente: Evaluación de desempeño por competencias · Gestión de Talento Humano</div>
+  <div class="sec-title">Evaluación interna de competencias
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Qué es esta evaluación?</strong>Es la evaluación realizada por la coordinación del programa basada en la observación directa del trabajo del consultor. Evalúa conocimientos técnicos del modelo y habilidades profesionales.<br><br><strong>Escala de niveles:</strong><br>🟢 100% — Es asombroso: excede ampliamente las expectativas.<br>🟢 75% — Supera expectativas: va más allá de lo requerido.<br>🟡 50% — Cumple expectativas: desempeño adecuado, con margen de crecimiento.<br>🔴 25% — Necesita mejorar: requiere atención prioritaria.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Conocimientos, habilidades y destrezas · Escala: 100% Asombroso · 75% Supera · 50% Cumple · 25% Necesita mejorar</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--clem)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Conocimiento en pedagogía conceptual</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Modelos de educación en Colombia</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Habilidades comerciales</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Asesoría a directivos / colegios</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Redacción y ortografía</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Acercamiento pedagógico a LC</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Modelos pedagógicos (evaluación, aprendizaje)</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Formación de docentes y profesionales</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Oratoria</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FORTALEZAS Y MEJORAS -->
+  <div class="two-col">
+    <div class="text-block">
+      <h3 style="color:var(--clem)">Fortalezas reconocidas</h3>
+      <p>Clem, tus fortalezas se destacan especialmente en tu profundo conocimiento y pasión por el modelo. Logras transmitir tus saberes con gran claridad y fuerza a los colegios, generando comprensión y apropiación en los procesos de formación.<br><br>También es muy valiosa tu capacidad de escucha y tu disposición constante a mejorar, lo que se refleja en tu actitud reflexiva frente a cada uno de los procesos que lideras. Destaco, además, tu organización y atención al detalle, así como el alto nivel de compromiso que mantienes con tu labor.<br><br>Resalto igualmente tu aporte en la mejora de instrumentos y la rigurosidad con la que analizas los procesos. Finalmente, es importante mencionar la conexión afectiva que logras establecer con los colegios que atiendes, así como la confianza que generas, lo que te permite resolver situaciones de manera ágil y asertiva.</p>
+    </div>
+    <div class="text-block">
+      <h3 style="color:var(--clem)">Oportunidades de mejora</h3>
+      <p>Como oportunidades de mejora, es importante continuar fortaleciendo tu madurez laboral. Has mostrado avances en el ajuste de tu modelo de autoridad; sin embargo, es clave que sigas consolidándolo, especialmente evitando posturas excesivamente permisivas. Esto te permitirá organizar mejor tu tiempo, definir con mayor claridad tus alcances y gestionar adecuadamente las expectativas de acompañamiento con los colegios.<br><br>Asimismo, es importante que continúes abordando los retos y obstáculos con una actitud constructiva y propositiva, manteniendo la disposición al aprendizaje y al crecimiento profesional.<br><br>Finalmente, te sugiero dar continuidad a espacios de seguimiento como los encuentros uno a uno, ya que estos pueden ser fundamentales para acompañar tu proceso de maduración laboral y fortalecer tu gestión.</p>
+    </div>
+  </div>
+
+  <!-- TRANSVERSALES CLEM -->
+  <div class="sec-title">Competencias transversales
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿En qué se diferencian de las competencias técnicas?</strong>Las competencias técnicas miden el conocimiento del modelo y las habilidades pedagógicas. Las transversales evalúan atributos del carácter y la forma de relacionarse: cómo se exige a sí mismo, cómo se comunica, cómo colabora. Son más estables en el tiempo y más difíciles de desarrollar.<em style="display:block;margin-top:6px">Un consultor puede saber mucho del modelo (técnicas altas) pero tener dificultades para liderar o comunicar empáticamente (transversales más bajas). Esa brecha es clave para el acompañamiento.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Valores y atributos del carácter evaluados · Escala: 100% Asombroso · 75% Supera · 50% Cumple · 25% Necesita mejorar</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--clem)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Autoexigente</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autotélico</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Brillante</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autodidacta</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Íntegro</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Trabajo en equipo</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Empático</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Comunicación asertiva</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Líder</span><span class="comp-badge sb25" style="background:#F3DADA;color:#6B2020">25% — Necesita mejorar</span></div><div class="comp-bar-out"><div class="comp-bar-in s25" style="width:25%"></div></div></li>
+      </ul>
+      <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--divider);background:#FDFCF8;border-radius:3px;padding:14px 16px;margin-top:18px;">
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px;">🔍 Lectura cualitativa</div>
+        <p style="font-size:12.5px;line-height:1.75;color:#2A2820;">El perfil transversal de Clem revela una persona con un capital intelectual y ético muy sólido: autoexigencia, brillo cognitivo, integridad y autodidactismo al 100% configuran un consultor con motivación intrínseca alta y clara vocación de crecimiento. Sin embargo, la brecha entre esos valores individuales y las competencias relacionales es la señal más importante del perfil: Liderazgo al 25% y Empatía y Comunicación asertiva al 50% sugieren que el mismo estándar que se impone a sí mismo le cuesta trasladarlo a la gestión de otros. Esto es coherente con la oportunidad de mejora identificada en el texto cualitativo: el ajuste del modelo de autoridad y las posturas permisivas. La buena noticia es que Trabajo en equipo ya está en 75%, lo que indica que la disposición colectiva existe; el reto está en potenciar la dimensión afectiva y comunicativa que le permitirá ejercer un liderazgo más deliberado y humano.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PALABRAS COLEGIOS -->
+  <div class="src-tag">💬 Fuente: Campos abiertos · Formularios de asistencia 2025 + 2026</div>
+  <div class="sec-title">Lo que dicen los colegios
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Cómo se obtuvieron estas palabras?</strong>Al finalizar cada visita, los participantes escriben libremente dos palabras positivas y dos de mejora sobre el consultor. Se analizaron todos los registros de 2025 y 2026, se normalizaron las respuestas y se identificaron las más frecuentes.<em style="display:block;margin-top:6px">Las pastillas aparecen en orden de frecuencia (mayor a menor). Una misma palabra en ambas columnas es señal de inconsistencia percibida.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Palabras más frecuentes en los campos abiertos · 2025 + 2026</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--clem);display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div class="w-lbl">👍 Palabras positivas más frecuentes</div>
+        <div class="pills"><span class="pill pc">Claridad</span><span class="pill pc">Conocimiento</span><span class="pill pc">Dinámica</span><span class="pill pc">Amable</span><span class="pill pc">Dominio del tema</span><span class="pill pc">Excelente</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">Más de 130 evaluaciones escriben "ninguna" o "ninguno" en el campo de mejoras.</div>
+      </div>
+      <div>
+        <div class="w-lbl">🔧 Palabras de mejora más frecuentes</div>
+        <div class="pills"><span class="pill pn">Tiempo</span><span class="pill pn">Más ejemplos</span><span class="pill pn">Tono de voz</span><span class="pill pn">Contextualizar</span><span class="pill pn">Didáctica</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">Solo 2 evaluaciones con puntaje bajo (1–2) de 522 en 2026 → tasa del 0.4%, la más baja del grupo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUNTO CLAVE REUNIÓN -->
+  <div class="sec-title">Punto clave para la reunión</div>
+  <div class="sec-sub">Síntesis coordinación · Reconocer y afinar</div>
+  <div class="full-col">
+    <div class="ins ic" style="border-radius:4px;">
+      <h4 style="color:var(--clem);font-size:13px;margin-bottom:12px">Clem López · Reconocer y afinar</h4>
+      <ul>
+        <li>Promedio 3.86 en 2026, por encima del benchmark del programa (3.83). Cinco competencias evaluadas al 100% en la evaluación interna.</li>
+        <li>Solo 2 evaluaciones negativas de 522 → tasa de insatisfacción del 0.4%, la más baja del grupo.</li>
+        <li>Mayor cobertura geográfica del grupo: 30 ciudades, con fuerte presencia en Yopal y Bogotá.</li>
+        <li>Oportunidad central: consolidar la madurez laboral, el modelo de autoridad y la gestión de expectativas con los colegios.</li>
+        <li>Pequeña caída en % de puntaje máximo (90%→87%) vale nombrarse preventivamente, sin alarmismo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PLAN -->
+  <div class="plan-block">
+    <h3 style="color:var(--clem)">Plan de acción y compromisos adquiridos</h3>
+    <pre>Objetivo general: Fortalecer la madurez laboral y el modelo de autoridad para optimizar la gestión del tiempo, los alcances y las relaciones con los colegios.
+
+1. Consolidación del modelo de autoridad
+   Acción: Definir límites claros en la relación con los colegios (alcances, tiempos de respuesta, tipo de acompañamiento).
+   Evidencia: Acuerdos explícitos comunicados a los colegios.
+   Indicador de logro: Mayor claridad en la gestión y reducción de situaciones derivadas de posturas permisivas.
+
+2. Gestión del tiempo y priorización
+   Acción: Establecer una planeación semanal con priorización de tareas y tiempos definidos para cada proceso.
+   Evidencia: Agenda organizada y cumplimiento de actividades planificadas.
+   Indicador de logro: Mejor distribución del tiempo y cumplimiento oportuno de responsabilidades.
+
+3. Seguimiento y acompañamiento
+   Acción: Mantener espacios periódicos de uno a uno para revisar avances, retos y ajustes necesarios.
+   Evidencia: Registro de compromisos y evolución en cada encuentro.
+   Indicador de logro: Progreso sostenido en su madurez laboral y en la toma de decisiones.</pre>
+  </div>
+
+</div>
+<div class="foot"><span>Lectores Competentes · Perfil consultor — Clem López</span><span>Evaluación de desempeño: 6 may 2026 · Evaluadora: Sabrina Ramírez Melo</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  P3 · MARLON MAQUILLÓN                            -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="pg-marlon" class="page">
+
+<div class="ind-hdr ind-hdr-marlon">
+  <div class="ind-hdr-lbl">Perfil de consultor · Lectores Competentes</div>
+  <h1 style="font-family:'Fraunces',serif;font-size:38px;font-weight:300;color:white;line-height:1.12;margin-bottom:4px;font-style:italic">Marlon Maquillón</h1>
+  <div class="ind-hdr-info">
+    <div class="ind-info-item"><strong>Cargo</strong>Consultor pedagógico</div>
+    <div class="ind-info-item"><strong>Ciudad</strong>Bogotá</div>
+    <div class="ind-info-item"><strong>Formación</strong>Lic. en lingüística y literatura</div>
+    <div class="ind-info-item"><strong>Evaluación interna</strong>6 may 2026 · Seguimiento</div>
+    <div class="ind-info-item"><strong>Evaluado por</strong>Sabrina Ramírez Melo</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sum-bar">
+    <div class="sum-cell"><span class="sum-big" style="color:var(--marlon)">3.71</span><span class="sum-lbl">Prom. colegios 2026</span></div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--marlon)">468</span><span class="sum-lbl">Evaluaciones 2026</span></div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--marlon)">80%</span><span class="sum-lbl">Puntaje máximo</span></div>
+    <div class="sum-cell">
+      <span class="sum-big" style="color:var(--marlon)">7.1%</span>
+      <span class="sum-lbl">Puntaje bajo (1–2)
+        <span class="tip-wrap down" style="display:inline-flex">
+          <button class="tip-btn" onclick="tip(this)" style="width:14px;height:14px;font-size:9px">?</button>
+          <div class="tip-panel" style="width:270px"><strong>¿Por qué resaltar este dato?</strong>Un 7.1% de puntajes bajos (1–2) sobre 468 evaluaciones equivale a ~33 participantes con una experiencia negativa. En 2025 era 1.5% (~2 participantes). Este salto es la señal de alerta más concreta del perfil y justifica una conversación de seguimiento puntual.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <div class="src-tag">📊 Fuente: Formularios de asistencia Red de Colegios 2025–2026</div>
+  <div class="sec-title">Calificación de los colegios</div>
+  <div class="sec-sub">Promedios por dimensión · Escala 1–4</div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.89</div>
+      <div class="sg-lbl">Vínculo afectivo 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97.3%;background:var(--marlon)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.91</div>
+      <div class="sg-lbl">Comprensión 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97.8%;background:var(--marlon)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.89</div>
+      <div class="sg-lbl">Utilidad 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:97.3%;background:var(--marlon)"></div></div>
+    </div>
+  </div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.71</div>
+      <div class="sg-lbl">Vínculo afectivo 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:92.8%;background:var(--marlon)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.71</div>
+      <div class="sg-lbl">Comprensión 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:92.8%;background:var(--marlon)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--marlon)">3.71</div>
+      <div class="sg-lbl">Utilidad 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:92.8%;background:var(--marlon)"></div></div>
+    </div>
+  </div>
+
+  <div class="src-tag">📋 Fuente: Evaluación de desempeño por competencias · Gestión de Talento Humano</div>
+  <div class="sec-title">Evaluación interna de competencias
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Qué es esta evaluación?</strong>Es la evaluación realizada por la coordinación del programa basada en la observación directa del trabajo del consultor. Evalúa conocimientos técnicos del modelo y habilidades profesionales.<br><br><strong>Escala de niveles:</strong><br>🟢 100% — Es asombroso: excede ampliamente las expectativas.<br>🟢 75% — Supera expectativas: va más allá de lo requerido.<br>🟡 50% — Cumple expectativas: desempeño adecuado, con margen de crecimiento.<br>🔴 25% — Necesita mejorar: requiere atención prioritaria.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Todas las competencias evaluadas en 75% — Supera expectativas · Excepción: Habilidades comerciales</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--marlon)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Conocimiento en pedagogía conceptual</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Acercamiento pedagógico a LC</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Modelos pedagógicos (evaluación, aprendizaje)</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Formación de docentes y profesionales</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Modelos de educación en Colombia</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Oratoria</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Asesoría a directivos / colegios</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Redacción y ortografía</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Habilidades comerciales</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TRANSVERSALES MARLON -->
+  <div class="sec-title">Competencias transversales
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿En qué se diferencian de las competencias técnicas?</strong>Las competencias técnicas miden el conocimiento del modelo y las habilidades pedagógicas. Las transversales evalúan atributos del carácter y la forma de relacionarse: cómo se exige a sí mismo, cómo se comunica, cómo colabora. Son más estables en el tiempo y más difíciles de desarrollar.<em style="display:block;margin-top:6px">Un consultor puede saber mucho del modelo (técnicas altas) pero tener dificultades para liderar o comunicar empáticamente (transversales más bajas). Esa brecha es clave para el acompañamiento.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Valores y atributos del carácter evaluados · Escala: 100% Asombroso · 75% Supera · 50% Cumple · 25% Necesita mejorar</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--marlon)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Íntegro</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Comunicación asertiva</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Brillante</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autodidacta</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Trabajo en equipo</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autoexigente</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Empático</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Líder</span><span class="comp-badge sb25" style="background:#F3DADA;color:#6B2020">25% — Necesita mejorar</span></div><div class="comp-bar-out"><div class="comp-bar-in s25" style="width:25%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autotélico</span><span class="comp-badge sb25" style="background:#F3DADA;color:#6B2020">25% — Necesita mejorar</span></div><div class="comp-bar-out"><div class="comp-bar-in s25" style="width:25%"></div></div></li>
+      </ul>
+      <div style="margin-top:18px;padding:14px 16px;border-top:1px solid var(--divider);">
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px;">🔍 Lectura cualitativa</div>
+        <p style="font-size:12.5px;line-height:1.75;color:#2A2820;">El perfil transversal de Marlon muestra una persona con una base ética muy clara: Integridad al 100% y Comunicación asertiva al 100% son sus pilares más sólidos y se reflejan en la transparencia que menciona el texto de fortalezas. No obstante, el perfil revela una tensión significativa entre sus capacidades expresivas y su orientación hacia la proyección y el liderazgo: Autotélico y Liderazgo en 25% indican que le cuesta pensarse en metas futuras propias y guiar a otros hacia ellas, lo que es coherente con la inseguridad al asumir nuevos retos señalada en las oportunidades de mejora. La Autoexigencia en 50% también es una señal: aunque es honesto y comunicativo, el estándar que se impone a sí mismo es moderado, lo que puede explicar la variabilidad en la claridad de sus sesiones. El camino de desarrollo está en pasar de la solidez ética individual a una proyección más activa y visible dentro del equipo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="text-block">
+      <h3 style="color:var(--marlon)">Fortalezas reconocidas</h3>
+      <p>Marlon, tus fortalezas se destacan especialmente en tu capacidad para transferir el modelo a los colegios. Logras que los participantes de tus formaciones perciban tu experiencia con el programa, así como tu gusto y convicción por el modelo, que se evidencia como parte de tu ADN pedagógico.<br><br>También resalto tu habilidad para enfocarte en la propuesta de soluciones pertinentes para los distintos contextos que atiendes, así como la sinceridad y transparencia que mantienes en la comunicación con la coordinación. Esto, sumado al cumplimiento de tus tareas asignadas, fortalece significativamente tu gestión y el impacto de tu trabajo.</p>
+    </div>
+    <div class="text-block">
+      <h3 style="color:var(--marlon)">Oportunidades de mejora</h3>
+      <p>Como oportunidades de mejora, es importante fortalecer tu apropiación del modelo en relación con el trabajo en equipo. En algunos espacios sueles mantenerte en silencio, por lo que es clave que participes de manera más activa en las formaciones internas y en los encuentros del equipo.<br><br>He observado que, en ciertos momentos, puedes mostrar inseguridad al asumir nuevos retos. Esto puede generar la percepción de una menor confianza en tu conocimiento, por lo que es fundamental que trabajes en proyectar mayor seguridad en tus intervenciones y decisiones.<br><br>Por otro lado, es importante que desarrolles mayor precisión y profundidad en tus observaciones sobre los colegios, especialmente en seguimientos, actas y otros espacios que requieren registro escrito.</p>
+    </div>
+  </div>
+
+  <!-- PALABRAS COLEGIOS -->
+  <div class="src-tag">💬 Fuente: Campos abiertos · Formularios de asistencia 2025 + 2026</div>
+  <div class="sec-title">Lo que dicen los colegios
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Cómo se obtuvieron estas palabras?</strong>Al finalizar cada visita, los participantes escriben libremente dos palabras positivas y dos de mejora sobre el consultor. Se analizaron todos los registros de 2025 y 2026, se normalizaron las respuestas y se identificaron las más frecuentes.<em style="display:block;margin-top:6px">⚠ Que "Claridad" aparezca tanto en positivo como en mejora indica que no todos los colegios tienen la misma experiencia: algunas sesiones funcionan muy bien, otras generan confusión. El foco está en la consistencia.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Palabras más frecuentes en los campos abiertos · 2025 + 2026</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--marlon);display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div class="w-lbl">👍 Palabras positivas más frecuentes</div>
+        <div class="pills"><span class="pill pm">Dinámico</span><span class="pill pm">Claro</span><span class="pill pm">Paciencia</span><span class="pill pm">Amable</span><span class="pill pm">Conocimiento</span><span class="pill pm">Claridad</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">La dinámica y la paciencia son sus sellos más reconocidos de manera consistente entre 2025 y 2026.</div>
+      </div>
+      <div>
+        <div class="w-lbl">🔧 Palabras de mejora más frecuentes</div>
+        <div class="pills"><span class="pill pn">Tiempo ★</span><span class="pill pn">Claridad de ideas</span><span class="pill pn">Tecnicismos</span><span class="pill pn">Saberes previos</span><span class="pill pn">Empatía</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">"Claridad" aparece paradójicamente como fortaleza y como mejora en 2026 (12×): señal de inconsistencia entre sesiones.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUNTO CLAVE REUNIÓN -->
+  <div class="sec-title">Punto clave para la reunión</div>
+  <div class="sec-sub">Síntesis coordinación · Señales de alerta</div>
+  <div class="full-col">
+    <div class="ins im" style="border-radius:4px;">
+      <h4 style="color:var(--marlon);font-size:13px;margin-bottom:12px">Marlon Maquillón · Señales de alerta</h4>
+      <ul>
+        <li>Caída más pronunciada del grupo: −0.18 puntos (3.89→3.71). La competencia de habilidades comerciales es la única evaluada al 50% en la evaluación interna.</li>
+        <li>Puntajes bajos suben de 1.5% a 7.1% → la tasa más alta de los cinco consultores.</li>
+        <li>Los comentarios apuntan a: tecnicismos excesivos, poca conexión con saberes previos y poca participación activa en el equipo.</li>
+        <li>"Claridad" como fortaleza y mejora al mismo tiempo sugiere inconsistencia entre sesiones o contextos.</li>
+        <li>Plan: participación activa en el equipo, fortalecer seguridad profesional y mejorar la profundidad de los registros escritos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="plan-block">
+    <h3 style="color:var(--marlon)">Plan de acción y compromisos adquiridos</h3>
+    <pre>Objetivo general: Fortalecer la participación activa en el equipo, la seguridad profesional y la calidad de los registros escritos.
+
+1. Participación en espacios de equipo
+   Acción: Intervenir activamente en al menos una ocasión por cada espacio de formación interna o reunión de equipo.
+   Evidencia: Registro de aportes o ideas compartidas en reuniones.
+   Indicador de logro: Mayor visibilidad de sus ideas y aportes dentro del equipo.
+
+2. Fortalecimiento de la seguridad profesional
+   Acción: Asumir al menos un reto o responsabilidad adicional trimestral (ej. liderar un espacio, presentar un caso, proponer una estrategia).
+   Evidencia: Participación activa en nuevos roles o tareas.
+   Indicador de logro: Mayor confianza al comunicar y ejecutar, evidenciada en su actitud y desempeño.
+
+3. Mejora en registros y observaciones escritas
+   Acción: Profundizar en la elaboración de seguimientos y actas, incluyendo análisis, ejemplos y recomendaciones concretas.
+   Evidencia: Documentos con observaciones más completas y estructuradas.
+   Indicador de logro: Incremento en la claridad, profundidad y utilidad de los registros.
+
+4. Acompañamiento y retroalimentación
+   Acción: Solicitar retroalimentación mensual sobre su participación y calidad de sus escritos.
+   Indicador de logro: Mejora progresiva en cohesión con el equipo y calidad de sus aportes.</pre>
+  </div>
+
+</div>
+<div class="foot"><span>Lectores Competentes · Perfil consultor — Marlon Maquillón</span><span>Evaluación de desempeño: 6 may 2026 · Evaluadora: Sabrina Ramírez Melo</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!--  P4 · ESTIVEN ROJAS                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div id="pg-estiven" class="page">
+
+<div class="ind-hdr ind-hdr-estiven">
+  <div class="ind-hdr-lbl">Perfil de consultor · Lectores Competentes</div>
+  <h1 style="font-family:'Fraunces',serif;font-size:38px;font-weight:300;color:white;line-height:1.12;margin-bottom:4px;font-style:italic">Estiven Rojas</h1>
+  <div class="ind-hdr-info">
+    <div class="ind-info-item"><strong>Cargo</strong>Consultor pedagógico</div>
+    <div class="ind-info-item"><strong>Ciudad</strong>Bogotá</div>
+    <div class="ind-info-item"><strong>Formación</strong>Lic. en lingüística y literatura</div>
+    <div class="ind-info-item"><strong>Evaluación interna</strong>6 may 2026 · Seguimiento</div>
+    <div class="ind-info-item"><strong>Evaluado por</strong>Sabrina Ramírez Melo</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="sum-bar">
+    <div class="sum-cell"><span class="sum-big" style="color:var(--estiven)">3.72</span><span class="sum-lbl">Prom. colegios 2026</span></div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--estiven)">262</span><span class="sum-lbl">Evaluaciones 2026</span></div>
+    <div class="sum-cell"><span class="sum-big" style="color:var(--estiven)">79%</span><span class="sum-lbl">Puntaje máximo</span></div>
+    <div class="sum-cell">
+      <span class="sum-big" style="color:var(--estiven)">3.69</span>
+      <span class="sum-lbl">Comprensión (más baja)
+        <span class="tip-wrap down" style="display:inline-flex">
+          <button class="tip-btn" onclick="tip(this)" style="width:14px;height:14px;font-size:9px">?</button>
+          <div class="tip-panel" style="width:270px"><strong>¿Por qué destacar comprensión?</strong>De las tres dimensiones, comprensión es la que mide directamente si el consultor logró que el participante entendiera el modelo. Un 3.69 es el más bajo del grupo en esta dimensión, y coincide directamente con que Pedagogía Conceptual esté al 50% en la evaluación interna. Las dos fuentes cuentan la misma historia.<span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+        </span>
+      </span>
+    </div>
+  </div>
+
+  <div class="src-tag">📊 Fuente: Formularios de asistencia Red de Colegios 2025–2026</div>
+  <div class="sec-title">Calificación de los colegios</div>
+  <div class="sec-sub">Promedios por dimensión · Escala 1–4</div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.86</div>
+      <div class="sg-lbl">Vínculo afectivo 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96.5%;background:var(--estiven)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.84</div>
+      <div class="sg-lbl">Comprensión 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96%;background:var(--estiven)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.85</div>
+      <div class="sg-lbl">Utilidad 2025</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:96.3%;background:var(--estiven)"></div></div>
+    </div>
+  </div>
+  <div class="scores-row">
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.73</div>
+      <div class="sg-lbl">Vínculo afectivo 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:93.3%;background:var(--estiven)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.69</div>
+      <div class="sg-lbl">Comprensión 2026 ↓</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:92.3%;background:var(--estiven-m)"></div></div>
+    </div>
+    <div class="score-gauge">
+      <div class="sg-num" style="color:var(--estiven)">3.74</div>
+      <div class="sg-lbl">Utilidad 2026</div>
+      <div class="sg-bar"><div class="sg-fill" style="width:93.5%;background:var(--estiven)"></div></div>
+    </div>
+  </div>
+
+  <div class="src-tag">📋 Fuente: Evaluación de desempeño por competencias · Gestión de Talento Humano</div>
+  <div class="sec-title">Evaluación interna de competencias
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Qué es esta evaluación?</strong>Es la evaluación realizada por la coordinación del programa basada en la observación directa del trabajo del consultor. Evalúa conocimientos técnicos del modelo y habilidades profesionales.<br><br><strong>Escala de niveles:</strong><br>🟢 100% — Es asombroso: excede ampliamente las expectativas.<br>🟢 75% — Supera expectativas: va más allá de lo requerido.<br>🟡 50% — Cumple expectativas: desempeño adecuado, con margen de crecimiento.<br>🔴 25% — Necesita mejorar: requiere atención prioritaria.<em style="display:block;margin-top:6px">Nota: Pedagogía conceptual al 50% es coherente con que Comprensión sea la dimensión más baja en la calificación de los colegios (3.69).</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Distribución mixta: 100% · 75% · 50% — Pedagogía conceptual es el punto más bajo</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--estiven)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Modelos de educación en Colombia</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Habilidades comerciales</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Acercamiento pedagógico a LC</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Modelos pedagógicos (evaluación, aprendizaje)</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Formación de docentes y profesionales</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Oratoria</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Asesoría a directivos / colegios</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Redacción y ortografía</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Conocimiento en pedagogía conceptual</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TRANSVERSALES ESTIVEN -->
+  <div class="sec-title">Competencias transversales
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿En qué se diferencian de las competencias técnicas?</strong>Las competencias técnicas miden el conocimiento del modelo y las habilidades pedagógicas. Las transversales evalúan atributos del carácter y la forma de relacionarse: cómo se exige a sí mismo, cómo se comunica, cómo colabora. Son más estables en el tiempo y más difíciles de desarrollar.<em style="display:block;margin-top:6px">El perfil transversal de Estiven es el más relacional del grupo: tres competencias al 100% ligadas a personas. Esto explica la confianza que generan sus colegios.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Valores y atributos del carácter evaluados · Escala: 100% Asombroso · 75% Supera · 50% Cumple · 25% Necesita mejorar</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--estiven)">
+      <ul class="comp-list">
+        <li class="comp-item"><div class="comp-label"><span>Íntegro</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Empático</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Trabajo en equipo</span><span class="comp-badge sb100">100% — Es asombroso</span></div><div class="comp-bar-out"><div class="comp-bar-in s100" style="width:100%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autoexigente</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Brillante</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autodidacta</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Comunicación asertiva</span><span class="comp-badge sb75">75% — Supera expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s75" style="width:75%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Líder</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+        <li class="comp-item"><div class="comp-label"><span>Autotélico</span><span class="comp-badge sb50">50% — Cumple expectativas</span></div><div class="comp-bar-out"><div class="comp-bar-in s50" style="width:50%"></div></div></li>
+      </ul>
+      <div style="margin-top:18px;padding:14px 16px;border-top:1px solid var(--divider);">
+        <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:8px;">🔍 Lectura cualitativa</div>
+        <p style="font-size:12.5px;line-height:1.75;color:#2A2820;">El perfil transversal de Estiven es quizá el más coherente con lo que los colegios describen de él: Integridad, Empatía y Trabajo en equipo al 100% configuran a una persona que genera confianza genuina tanto en sus compañeros como en las instituciones que atiende. Esta base relacional sólida es consistente con los comentarios cualitativos que lo señalan como persona de confianza para el equipo. Lo más revelador es la brecha entre esas capacidades humanas y su Autotélico en 50%: Estiven es leal, empático y buen compañero, pero le cuesta visualizarse hacia metas futuras propias y plantear proyectos de mejora con iniciativa propia. El Liderazgo en 50% es coherente: puede acompañar, pero aún no lidera activamente. Esta lectura sugiere que la oportunidad de profundizar en Pedagogía Conceptual no es solo técnica, sino también de autopercepción: cuando se sienta más seguro del modelo, es probable que su proyección y liderazgo escalen naturalmente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="text-block">
+      <h3 style="color:var(--estiven)">Fortalezas reconocidas</h3>
+      <p>Estiven, tienes fortalezas muy destacables, entre ellas tu capacidad para comprender los contextos en los que trabajas. Eres una persona metódica y organizada, que procura brindar una atención integral en cada uno de tus procesos.<br><br>Dentro de tus logros, resalto especialmente tu habilidad para organizar los procesos y ejercer un rol autoritativo que te ha permitido cumplir de manera excepcional con las metas de proyecciones, semaforizaciones y las distintas actividades asignadas desde el área.<br><br>También destaco tu actitud positiva frente al equipo, así como el hecho de que te has convertido en una persona de confianza para cada uno de tus compañeros. De igual manera, este nivel de confiabilidad se refleja en los colegios que atiendes, fortaleciendo las relaciones y el impacto de tu gestión.</p>
+    </div>
+    <div class="text-block">
+      <h3 style="color:var(--estiven)">Oportunidades de mejora</h3>
+      <p>Como oportunidad de mejora, considero fundamental que continúes fortaleciendo tu formación en Pedagogía Conceptual, especialmente profundizando en el modelo. Percibo que ya has consolidado las bases teóricas relacionadas con la implementación y el desarrollo de los pensamientos; sin embargo, avanzar en la comprensión de los fundamentos pedagógicos y afectivos puede potenciar significativamente la calidad de tus planeaciones.<br><br>Estoy seguro de que, al enfocarte en estos aspectos, no solo mejorarás tus propuestas, sino que también podrás aportar aún más al equipo y al modelo, apalancándote en tu actitud autoexigente y reflexiva.</p>
+    </div>
+  </div>
+
+  <!-- PALABRAS COLEGIOS -->
+  <div class="src-tag">💬 Fuente: Campos abiertos · Formularios de asistencia 2025 + 2026</div>
+  <div class="sec-title">Lo que dicen los colegios
+    <span class="tip-wrap down">
+      <button class="tip-btn" onclick="tip(this)">?</button>
+      <div class="tip-panel"><strong>¿Cómo se obtuvieron estas palabras?</strong>Al finalizar cada visita, los participantes escriben libremente dos palabras positivas y dos de mejora sobre el consultor. Se analizaron todos los registros de 2025 y 2026, se normalizaron las respuestas y se identificaron las más frecuentes.<em style="display:block;margin-top:6px">⚠ "Tiempo" subió del 5.º al 1.er lugar de mejoras entre 2025 y 2026 (40 menciones). Este desplazamiento rápido en un año es una señal de cambio en la percepción que merece atención.</em><span class="tip-close" onclick="closeTip(this)">Cerrar ✕</span></div>
+    </span>
+  </div>
+  <div class="sec-sub">Palabras más frecuentes en los campos abiertos · 2025 + 2026</div>
+  <div class="full-col">
+    <div class="card" style="border-left:4px solid var(--estiven);display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div>
+        <div class="w-lbl">👍 Palabras positivas más frecuentes</div>
+        <div class="pills"><span class="pill pe">Claro</span><span class="pill pe">Dinámico</span><span class="pill pe">Excelente</span><span class="pill pe">Precisión</span><span class="pill pe">Dominio del tema</span><span class="pill pe">Explicación</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">La claridad y el dinamismo son sus fortalezas más constantes, presentes en los dos años.</div>
+      </div>
+      <div>
+        <div class="w-lbl">🔧 Palabras de mejora más frecuentes</div>
+        <div class="pills"><span class="pill pn">Tiempo ★</span><span class="pill pn">Menos info/texto</span><span class="pill pn">Más dinamismo</span><span class="pill pn">Secuencia didáctica</span><span class="pill pn">Ejemplificación</span></div>
+        <div style="font-size:11px;color:var(--soft);font-style:italic;margin-top:8px">"Tiempo" sube del 5.º al 1.er lugar de mejoras en 2026, con 40 menciones. Comentarios concretos: "demasiada información", "enseñar para aprender, no para correr".</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PUNTO CLAVE REUNIÓN -->
+  <div class="sec-title">Punto clave para la reunión</div>
+  <div class="sec-sub">Síntesis coordinación · Atención al ritmo</div>
+  <div class="full-col">
+    <div class="ins ie" style="border-radius:4px;">
+      <h4 style="color:var(--estiven);font-size:13px;margin-bottom:12px">Estiven Rojas · Atención al ritmo</h4>
+      <ul>
+        <li>Comprensión es la dimensión más baja del grupo en 2026: 3.69. Coincide con la competencia de Pedagogía Conceptual evaluada al 50% en la evaluación interna.</li>
+        <li>"Tiempo" pasa al 1.er lugar de mejoras con 40 menciones. Los comentarios señalan exceso de información y ritmo acelerado.</li>
+        <li>Reducción significativa de evaluaciones: de 561 (2025) a 262 (2026). Vale revisar la asignación de colegios.</li>
+        <li>Sus fortalezas de claridad, dinamismo y confianza con el equipo y los colegios son la base para trabajar.</li>
+        <li>Plan: profundizar en los fundamentos pedagógicos y afectivos del modelo para mejorar la calidad de las planeaciones.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="plan-block">
+    <h3 style="color:var(--estiven)">Plan de acción y compromisos adquiridos</h3>
+    <pre>Objetivo general: Profundizar en los fundamentos pedagógicos y afectivos de la Pedagogía Conceptual para fortalecer la calidad de las planeaciones y su impacto en el aula.
+
+1. Fortalecimiento conceptual (Pedagógico y afectivo)
+   Acción: Estudiar de manera intencionada los fundamentos pedagógicos y afectivos del modelo (mínimo 1 producto mensual).
+   Evidencia: Síntesis escrita o mapa conceptual de cada tema abordado.
+   Indicador de logro: Mayor claridad y profundidad en la justificación pedagógica de sus planeaciones.
+
+2. Mejora de planeaciones
+   Acción: Incorporar explícitamente componentes afectivos y pedagógicos en al menos 2 planeaciones.
+   Evidencia: Planeaciones ajustadas revisadas por un par o coordinador.
+   Indicador de logro: Planeaciones más integrales, con coherencia entre lo conceptual, procedimental y afectivo.
+
+3. Transferencia al equipo
+   Acción: Compartir al menos un aprendizaje o buena práctica trimestral con el equipo.
+   Evidencia: Espacio breve de socialización (reunión o documento).
+   Indicador de logro: Aportes concretos al fortalecimiento del equipo.</pre>
+  </div>
+
+</div>
+<div class="foot"><span>Lectores Competentes · Perfil consultor — Estiven Rojas</span><span>Evaluación de desempeño: 6 may 2026 · Evaluadora: Sabrina Ramírez Melo</span></div>
+</div>
+
+<script>
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── TOOLTIP SYSTEM ──
+function tip(el) {
+  const panel = el.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  // close all
+  document.querySelectorAll('.tip-panel.open').forEach(p => {
+    p.classList.remove('open');
+    p.previousElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    panel.classList.add('open');
+    el.classList.add('open');
+    // auto-close on outside click
+    setTimeout(() => {
+      document.addEventListener('click', function handler(e) {
+        if (!panel.contains(e.target) && e.target !== el) {
+          panel.classList.remove('open');
+          el.classList.remove('open');
+          document.removeEventListener('click', handler);
+        }
+      });
+    }, 0);
+  }
+}
+function closeTip(el) {
+  const panel = el.closest('.tip-panel');
+  const btn = panel.previousElementSibling;
+  panel.classList.remove('open');
+  btn.classList.remove('open');
+}
+</script>
+</body>
+</html>
